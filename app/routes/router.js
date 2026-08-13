@@ -1,4 +1,3 @@
-const e = require("express");
 const express = require("express");
 const router = express.Router();
 const { body, validationResult } = require("express-validator");
@@ -44,12 +43,12 @@ router.post("/cadastro", [
     body("senha")
     .notEmpty().withMessage("O campo senha é obrigatório")
     .isLength({ min: 6 }).withMessage("O campo senha deve ter no mínimo 6 caracteres")
-    .has(Uppercase()).withMessage("O campo senha deve conter pelo menos uma letra maiúscula")
-    .has(Number()).withMessage("O campo senha deve conter pelo menos um número"),
+    .matches(/[A-Z]/).withMessage("O campo senha deve conter pelo menos uma letra maiúscula")
+    .matches(/[0-9]/).withMessage("O campo senha deve conter pelo menos um número"),
 
     body("cSenha")
     .notEmpty().withMessage("O campo confirmação de senha é obrigatório")
-    .equals("senha").withMessage("As senhas não coincidem"),
+    .equals("senha").withMessage("As senhas não coincidem")
 ],
     (req, res) => {
 
